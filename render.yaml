@@ -1,0 +1,32 @@
+# Render Blueprint for Office Secret Santa 2026
+# Place this file alongside package.json and server.js in the project root.
+services:
+  - type: web
+    name: office-secret-santa-2026
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: EVENT_ID
+        value: office-secret-santa-2026
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SMTP_HOST
+        value: smtp.protonmail.ch
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        value: Saurav.kanoujiya@transactworld.com
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        value: "Office Secret Santa <Saurav.kanoujiya@transactworld.com>"
