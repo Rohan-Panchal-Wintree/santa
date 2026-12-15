@@ -1,0 +1,54 @@
+OFFICE SECRET SANTA - QUICK COMMAND GUIDE
+Run npm/node commands in the secret-santa project folder.
+NOTE: Your local .env connects to the LIVE MongoDB database.
+
+npm install
+Install project dependencies.
+
+npm run dev
+Start the local development server.
+
+npm start
+Start the application normally (Render start command).
+
+npm run import:employees -- ./examples/employees.csv --dry-run
+Validate employee CSV only; does not import. [READ-ONLY]
+
+npm run import:employees -- ./examples/employees.csv
+Create employee accounts and initial passwords. [WRITES LIVE DB]
+Do not rerun during an active draw without planning the roster change.
+
+node test-smtp.js
+Test SMTP (may send a test email depending on your script).
+
+npm run email:credentials -- all
+Reset employee passwords and email credentials. [WRITES LIVE DB]
+CAUTION: Email failure may leave employees with changed passwords.
+
+node scripts/reconcileParticipantCount.js --expected-participants=38
+Read-only roster/assignment consistency check. [READ-ONLY]
+This script may refuse if the previous mismatch is already fixed.
+
+node scripts/reconcileParticipantCount.js --expected-participants=38 --apply --confirm=RECONCILE-ROSTER
+Special one-time roster repair. [WRITES LIVE DB]
+ALREADY COMPLETED: DO NOT RUN AGAIN.
+
+mongodump --uri="YOUR_MONGODB_URI" --out="YOUR_BACKUP_FOLDER"
+Create a MongoDB backup. [READ-ONLY]
+Run from the MongoDB Database Tools bin folder or use full executable path.
+Keep connection URI/password private; avoid saving secrets in shell history.
+
+git status
+Show changed local files.
+
+git add .
+Stage files for commit; check .gitignore excludes .env and backups.
+
+git commit -m "Update Secret Santa"
+Save a Git commit.
+
+git push origin main
+Push to GitHub; may trigger Render redeployment.
+
+Normal employee draws and wishlists need NO terminal commands.
+Employees use the live website directly.
