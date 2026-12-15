@@ -1216,12 +1216,6 @@
         <div class="actions">
           <button class="pill mini" id="musicBtn" aria-label="Toggle music">
             ♫ Music off</button
-          ><button
-            class="pill mini"
-            id="soundBtn"
-            aria-label="Toggle sound effects"
-          >
-            🔔 Sounds on</button
           ><button class="pill mini hidden" id="logoutBtn">Logout ↗</button>
         </div>
       </header>
@@ -1230,6 +1224,11 @@
         ONE OFFICE. ONE CHRISTMAS. ONE SECRET SANTA. COUNTLESS SMILES. 🎅
       </footer>
     </div>
+
+    <audio id="christmasMusic" loop preload="auto">
+      <source src="/audio/christmas.mp3" type="audio/mpeg" />
+    </audio>
+
     <script>
       "use strict";
       const $ = (s, root = document) => root.querySelector(s),
@@ -1781,39 +1780,38 @@
         o.stop(a.currentTime + d);
       }
       function bell() {
-        if (!soundOn) return;
         [784, 988, 1175].forEach((f, i) =>
           setTimeout(() => note(f, 0.6, 0.06), i * 140),
         );
       }
+
       function updateAudio() {
-        sessionStorage.setItem("soundOff", soundOn ? "0" : "1");
-        $("#soundBtn").textContent = soundOn ? "🔔 Sounds on" : "🔕 Sounds off";
-        $("#musicBtn").textContent = musicOn ? "♫ Music on" : "♫ Music off";
-        if (musicTimer) {
-          clearInterval(musicTimer);
-          musicTimer = null;
-        }
+        const music = document.getElementById("christmasMusic");
+
+        if (!music) return;
+
+        music.volume = 0.25;
+
         if (musicOn) {
-          let i = 0;
-          const melody = [
-            392, 440, 494, 587, 494, 440, 392, 330, 349, 392, 440, 392, 349,
-            330, 294, 330,
-          ];
-          note(melody[0], 0.4, 0.014);
-          musicTimer = setInterval(() => {
-            note(melody[i++ % melody.length], 0.45, 0.014);
-          }, 600);
+          music
+            .play()
+            .then(() => {
+              $("#musicBtn").textContent = "♫ Music on";
+            })
+            .catch(() => {
+              musicOn = false;
+              $("#musicBtn").textContent = "♫ Music off";
+            });
+        } else {
+          music.pause();
+          $("#musicBtn").textContent = "♫ Music off";
         }
       }
       $("#musicBtn").onclick = () => {
         musicOn = !musicOn;
         updateAudio();
       };
-      $("#soundBtn").onclick = () => {
-        soundOn = !soundOn;
-        updateAudio();
-      };
+
       async function boot() {
         snow();
         updateAudio();
