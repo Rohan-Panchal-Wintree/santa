@@ -1,0 +1,1842 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#B71C1C" />
+    <title>Office Secret Santa 2026 🎄</title>
+    <style>
+      :root {
+        --red: #b71c1c;
+        --green: #14532d;
+        --gold: #f5c542;
+        --snow: #fff;
+        --night: #101b2d;
+        --muted: #bed0da;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        color: white;
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          #334e67 0%,
+          #152740 48%,
+          #0b1425 100%
+        );
+        min-height: 100vh;
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+        overflow-x: hidden;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: wait;
+      }
+      a {
+        color: var(--gold);
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h1,
+      h2 {
+        line-height: 1.15;
+      }
+      h1 {
+        font-size: clamp(2.7rem, 7vw, 5.2rem);
+        letter-spacing: -0.05em;
+      }
+      h2 {
+        font-size: clamp(1.55rem, 4vw, 2.35rem);
+      }
+      .app {
+        position: relative;
+        z-index: 2;
+        max-width: 1120px;
+        margin: auto;
+        padding: 20px 22px 72px;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        padding: 8px 0 32px;
+      }
+      .logo {
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        font-size: 1rem;
+        color: #fff;
+        text-decoration: none;
+      }
+      .logo b {
+        color: var(--gold);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+      .pill,
+      .button {
+        border: 1px solid #ffffff30;
+        border-radius: 999px;
+        padding: 12px 19px;
+        color: white;
+        background: #ffffff18;
+        backdrop-filter: blur(15px);
+        transition:
+          transform 0.18s,
+          background 0.18s,
+          box-shadow 0.18s;
+      }
+      .pill:hover,
+      .button:hover {
+        transform: translateY(-2px);
+        background: #ffffff2a;
+      }
+      .button {
+        font-weight: 800;
+        border: 0;
+        padding: 16px 26px;
+        background: linear-gradient(135deg, #ef4444, #9f1111);
+        box-shadow: 0 12px 30px #0005;
+      }
+      .button.gold {
+        background: linear-gradient(135deg, #ffdb6b, #ecac1d);
+        color: #2d210b;
+      }
+      .button.green {
+        background: linear-gradient(135deg, #21874a, #14532d);
+      }
+      .button.outline {
+        background: #ffffff13;
+        border: 1px solid #ffffff40;
+      }
+      .mini {
+        font-size: 0.86rem;
+        padding: 9px 14px;
+      }
+      .hero {
+        text-align: center;
+        padding: 28px 12px 30px;
+        position: relative;
+      }
+      .eyebrow {
+        display: inline-block;
+        background: #f5c5421f;
+        color: var(--gold);
+        border: 1px solid #f5c54259;
+        border-radius: 50px;
+        padding: 7px 17px;
+        letter-spacing: 0.18em;
+        font-size: 0.77rem;
+        font-weight: 900;
+      }
+      .hero h1 {
+        max-width: 850px;
+        margin: 22px auto 18px;
+      }
+      .hero h1 span {
+        color: var(--gold);
+      }
+      .subtitle {
+        font-size: clamp(1.1rem, 2.4vw, 1.42rem);
+        color: #e9edf1;
+      }
+      .date {
+        font-weight: 700;
+        color: var(--gold);
+      }
+      .scene {
+        height: 230px;
+        margin: 18px auto 22px;
+        max-width: 750px;
+        position: relative;
+      }
+      .moon {
+        position: absolute;
+        width: 105px;
+        height: 105px;
+        left: 48%;
+        top: 0;
+        border-radius: 50%;
+        background: #fff4cf;
+        box-shadow: 0 0 80px #f4df9580;
+      }
+      .tree {
+        position: absolute;
+        bottom: 0;
+        left: 17%;
+        font-size: 9.5rem;
+        filter: drop-shadow(0 12px 16px #0007);
+        animation: float 5s ease-in-out infinite;
+      }
+      .santa {
+        position: absolute;
+        bottom: 5px;
+        left: 43%;
+        font-size: 9rem;
+        filter: drop-shadow(0 14px 20px #0008);
+        animation: float 3.8s ease-in-out infinite reverse;
+      }
+      .reindeer {
+        position: absolute;
+        right: 14%;
+        bottom: 15px;
+        font-size: 6rem;
+        animation: float 4.8s ease-in-out infinite;
+      }
+      .gifts {
+        position: absolute;
+        right: 36%;
+        bottom: 0;
+        font-size: 3.4rem;
+      }
+      .snow-hill {
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        right: 0;
+        height: 34px;
+        background: #ffffff1b;
+        border-radius: 50% 50% 8px 8px;
+      }
+      .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 22px 0 28px;
+        flex-wrap: wrap;
+      }
+      .timebox {
+        border: 1px solid #ffffff35;
+        background: #ffffff13;
+        backdrop-filter: blur(12px);
+        border-radius: 18px;
+        width: 87px;
+        padding: 9px;
+      }
+      .timebox strong {
+        display: block;
+        font-size: 1.8rem;
+        color: #fff;
+        line-height: 1.3;
+        font-variant-numeric: tabular-nums;
+      }
+      .timebox small {
+        font-size: 0.68rem;
+        letter-spacing: 0.11em;
+        color: #b9d1d8;
+      }
+      .card {
+        border: 1px solid #ffffff2c;
+        background: linear-gradient(130deg, #ffffff20, #ffffff09);
+        backdrop-filter: blur(18px);
+        border-radius: 25px;
+        padding: clamp(20px, 4vw, 34px);
+        box-shadow: 0 16px 55px #0003;
+      }
+      .auth {
+        max-width: 465px;
+        margin: 30px auto;
+      }
+      .auth h2 {
+        text-align: center;
+      }
+      .auth > p {
+        text-align: center;
+        color: var(--muted);
+      }
+      .field {
+        display: block;
+        font-weight: 700;
+        color: #e8edf2;
+        margin: 15px 0 5px;
+      }
+      .input {
+        display: block;
+        width: 100%;
+        border: 1px solid #ffffff45;
+        border-radius: 13px;
+        background: #091a2bb3;
+        color: #fff;
+        padding: 12px 14px;
+        outline: none;
+      }
+      .input:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px #f5c5422a;
+      }
+      .input::placeholder {
+        color: #9cb0bf;
+      }
+      textarea.input {
+        min-height: 75px;
+        resize: vertical;
+      }
+      .wide {
+        width: 100%;
+        margin-top: 20px;
+      }
+      .dashboard-head {
+        text-align: center;
+        padding: 15px 0 20px;
+      }
+      .dashboard-head p {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .full {
+        grid-column: 1/-1;
+      }
+      .reveal-card {
+        text-align: center;
+        background: linear-gradient(135deg, #6d151a99, #2a173eaa);
+      }
+      .gift {
+        font-size: 5.5rem;
+        display: inline-block;
+        animation: bounce 2.5s infinite;
+      }
+      .slot-shell {
+        width: min(100%, 520px);
+        margin: 12px auto 22px;
+        border: 4px solid #eec55e;
+        border-radius: 25px;
+        padding: 18px;
+        background: linear-gradient(165deg, #751a24, #250d25);
+        box-shadow:
+          inset 0 0 35px #0008,
+          0 14px 35px #0007;
+        position: relative;
+        overflow: hidden;
+      }
+      .slot-header {
+        color: #fbe38c;
+        font-weight: 900;
+        letter-spacing: 0.25em;
+        font-size: 0.77rem;
+        margin-bottom: 12px;
+      }
+      .slot-window {
+        background: #fff9e9;
+        border: 5px solid #ffffff65;
+        border-radius: 15px;
+        color: #6d152a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 94px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: inset 0 3px 17px #0003;
+      }
+      .slot-window:before,
+      .slot-window:after {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 24px;
+        content: "";
+        z-index: 2;
+        pointer-events: none;
+      }
+      .slot-window:before {
+        top: 0;
+        background: linear-gradient(#fff9e9, transparent);
+      }
+      .slot-window:after {
+        bottom: 0;
+        background: linear-gradient(transparent, #fff9e9);
+      }
+      .slot-name {
+        font-weight: 950;
+        font-size: clamp(1.25rem, 5vw, 2.5rem);
+        line-height: 1.2;
+        padding: 15px;
+        letter-spacing: 0.015em;
+        overflow-wrap: anywhere;
+      }
+      .slot-name.spinning {
+        animation: slotTick 0.13s linear infinite;
+      }
+      .slot-lights {
+        letter-spacing: 0.5em;
+        font-size: 1rem;
+        margin-top: 11px;
+        color: #ffda58;
+      }
+      .slot-explain {
+        color: #f8dcb3;
+        font-size: 0.85rem;
+      }
+      .slot-sub {
+        font-weight: 800;
+        margin: 16px 0;
+        color: #ffdfa1;
+      }
+      @keyframes slotTick {
+        from {
+          transform: translateY(-9px);
+          filter: blur(2px);
+        }
+        to {
+          transform: translateY(9px);
+          filter: blur(2px);
+        }
+      }
+      .reveal-name {
+        font-size: clamp(1.8rem, 5vw, 3.3rem);
+        color: var(--gold);
+        font-weight: 900;
+        word-break: break-word;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .wishlist-item {
+        padding: 14px 0;
+        border-bottom: 1px solid #ffffff24;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .wishlist-item:last-child {
+        border: 0;
+      }
+      .wishlist-item h3 {
+        margin: 0 0 4px;
+        overflow-wrap: anywhere;
+      }
+      .wishlist-item p {
+        margin: 0;
+        color: #cad5df;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .smallrow {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .price {
+        display: inline-block;
+        color: var(--gold);
+        font-size: 0.9rem;
+      }
+      .empty {
+        padding: 14px 0;
+        color: var(--muted);
+      }
+      .list-actions {
+        flex-shrink: 0;
+      }
+      .message {
+        margin: 18px 0;
+        background: #f5c54220;
+        border: 1px solid #f5c54266;
+        border-radius: 13px;
+        padding: 12px 15px;
+        color: #ffe89a;
+      }
+      .message.error {
+        background: #b71c1c55;
+        border-color: #ff8080;
+        color: #fff;
+      }
+      .footer {
+        text-align: center;
+        letter-spacing: 0.1em;
+        color: #e1e7eb;
+        font-size: 0.73rem;
+        font-weight: 800;
+        padding: 34px 0 0;
+      }
+      .snowflake {
+        position: fixed;
+        top: -25px;
+        color: #fff9;
+        pointer-events: none;
+        z-index: 0;
+        animation: snow linear infinite;
+      }
+      .spark {
+        position: fixed;
+        top: -10px;
+        z-index: 10;
+        pointer-events: none;
+        animation: fall 3s linear forwards;
+      }
+      .lightbar {
+        height: 14px;
+        background: repeating-linear-gradient(
+          90deg,
+          #e84444 0 13px,
+          #e9ca4f 13px 26px,
+          #4abf8b 26px 39px,
+          #77aaff 39px 52px
+        );
+        filter: blur(2px);
+        opacity: 0.35;
+      }
+      .banner {
+        border: 1px solid #f5c542;
+        background: #f5c54222;
+        color: #ffdf79;
+        padding: 18px;
+        border-radius: 20px;
+        text-align: center;
+        margin: 0 0 24px;
+        font-size: 1.3rem;
+        font-weight: 900;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .admin-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin: 18px 0;
+      }
+      .stat {
+        text-align: center;
+        background: #ffffff16;
+        border-radius: 15px;
+        padding: 15px 5px;
+      }
+      .stat strong {
+        display: block;
+        font-size: 2rem;
+        color: var(--gold);
+      }
+      .stat span {
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+      .warning {
+        background: #9f2c2c61;
+        border: 1px solid #efaaaa;
+        border-radius: 15px;
+        padding: 17px;
+      }
+      .status {
+        min-height: 25px;
+      }
+      .music-label {
+        font-size: 0.8rem;
+        color: #c9d6dd;
+      }
+      @keyframes snow {
+        to {
+          transform: translate3d(70px, 110vh, 0) rotate(300deg);
+        }
+      }
+      @keyframes fall {
+        to {
+          transform: translate3d(90px, 110vh, 0) rotate(600deg);
+          opacity: 0;
+        }
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+      @keyframes bounce {
+        50% {
+          transform: translateY(-10px) rotate(-4deg);
+        }
+      }
+      @media (max-width: 700px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .admin-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .scene {
+          height: 190px;
+        }
+        .tree {
+          font-size: 7rem;
+          left: 4%;
+        }
+        .santa {
+          font-size: 7rem;
+          left: 38%;
+        }
+        .reindeer {
+          font-size: 4.3rem;
+          right: 3%;
+        }
+        .gifts {
+          right: 28%;
+        }
+        .topbar {
+          padding-bottom: 15px;
+        }
+        .hero {
+          padding-top: 10px;
+        }
+        .app {
+          padding: 14px 14px 45px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* ===============================================
+   CHRISTMAS RED + WHITE VISUAL REFRESH
+   Styling only. All authentication, draw, wishlist,
+   organizer, and SMTP/backend logic remains intact.
+   =============================================== */
+      :root {
+        --red: #bb1729;
+        --green: #b72232;
+        --gold: #b72232;
+        --snow: #fff;
+        --night: #4c1722;
+        --muted: #7b6870;
+      }
+      html {
+        background: #fff8f7;
+      }
+      body {
+        color: #49232c;
+        background:
+          radial-gradient(circle at 14% 4%, #ffe9e9 0%, transparent 30%),
+          radial-gradient(circle at 92% 28%, #ffe9e4 0%, transparent 37%),
+          linear-gradient(180deg, #fffafa 0%, #fff2f2 53%, #fffdfb 100%);
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.24;
+        background-image: radial-gradient(#b91c3126 1px, transparent 1px);
+        background-size: 30px 30px;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #681929;
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        font-weight: 850;
+      }
+      p {
+        line-height: 1.65;
+      }
+      a {
+        color: #a81829;
+      }
+      .app {
+        max-width: 1160px;
+        padding: 0 24px 72px;
+      }
+      .lightbar {
+        height: 8px;
+        opacity: 1;
+        filter: none;
+        background: repeating-linear-gradient(
+          90deg,
+          #b6192e 0 32px,
+          #fff 32px 64px,
+          #e4a8a6 64px 96px,
+          #fff 96px 128px
+        );
+        border-bottom: 1px solid #d79f9f;
+      }
+      .topbar {
+        margin-top: 16px;
+        padding: 17px 23px 18px;
+        border: 1px solid #f2d8d8;
+        border-radius: 22px;
+        background: #ffffffeb;
+        box-shadow: 0 12px 38px #b3283020;
+        position: relative;
+      }
+      .logo {
+        color: #8f1728;
+        font-weight: 950;
+        letter-spacing: 0.04em;
+        font-size: clamp(0.8rem, 1.5vw, 1.05rem);
+      }
+      .logo b {
+        color: #c92b3e;
+      }
+      .pill {
+        color: #8e2634;
+        background: #fff7f5;
+        border: 1px solid #ecd6d8;
+        backdrop-filter: none;
+        box-shadow: 0 2px 0 #ecd7d7;
+      }
+      .pill:hover {
+        background: #ffe6e8;
+        border-color: #cd999e;
+      }
+      .button {
+        background: linear-gradient(135deg, #db3444, #a40c25);
+        color: white;
+        border: 1px solid #9e1426;
+        border-radius: 15px;
+        box-shadow: 0 12px 24px #a9142c32;
+        letter-spacing: 0.01em;
+      }
+      .button:hover {
+        background: linear-gradient(135deg, #eb4450, #bd172e);
+        box-shadow: 0 16px 30px #a9142c3c;
+      }
+      .button.gold,
+      .button.green {
+        background: linear-gradient(135deg, #d72a3d, #a70c25);
+        color: white;
+      }
+      .button.gold:hover,
+      .button.green:hover {
+        background: linear-gradient(135deg, #ed4051, #ba102c);
+      }
+      .button.outline {
+        background: #fff8f8;
+        border: 1px solid #e3bfc3;
+        color: #981d2e;
+      }
+      .button:focus-visible,
+      .pill:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #e47b83;
+        outline-offset: 3px;
+      }
+      .hero {
+        margin: 25px auto 0;
+        min-height: 690px;
+        padding: 44px 16px 38px;
+        isolation: isolate;
+      }
+      .hero:before {
+        content: "";
+        position: absolute;
+        inset: 10px 0 0;
+        z-index: -1;
+        background: linear-gradient(140deg, #fff 8%, #fff0f1 65%, #ffe5e8 100%);
+        border: 1px solid #f4d7d9;
+        border-radius: 34px;
+        box-shadow: 0 22px 70px #aa203018;
+      }
+      .eyebrow {
+        background: #fff0f2;
+        color: #b51f33;
+        border: 1px solid #f5bfc5;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        padding: 9px 20px;
+      }
+      .hero h1 {
+        color: #71162b;
+        font-size: clamp(2.3rem, 6.2vw, 5.1rem);
+        max-width: 920px;
+        margin: 18px auto 10px;
+        text-shadow: 0 2px 0 #fff;
+      }
+      .hero h1 span {
+        color: #d32940;
+      }
+      .subtitle {
+        color: #78515b;
+        font-weight: 550;
+        margin-bottom: 8px;
+      }
+      .date {
+        font-size: 0.82rem;
+        color: #a92a3a;
+        letter-spacing: 0.12em;
+      }
+      .scene {
+        max-width: 720px;
+        height: 260px;
+        margin: 4px auto 12px;
+        position: relative;
+      }
+      .moon {
+        width: 158px;
+        height: 158px;
+        left: 41%;
+        top: 37px;
+        background: #fff;
+        box-shadow:
+          0 0 0 17px #ffffff6b,
+          0 0 0 35px #ffffff3b;
+      }
+      .snow-hill {
+        height: 60px;
+        background: linear-gradient(#fff, #fff6f6);
+        bottom: -7px;
+        border-radius: 60% 60% 10px 10px;
+        box-shadow: 0 -7px 30px #fff9;
+      }
+      .santa {
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0;
+        filter: drop-shadow(0 12px 13px #8a283c38);
+        animation: santaBob 4s ease-in-out infinite;
+        z-index: 4;
+        width: 220px;
+        height: 270px;
+      }
+      .santa img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      .tree {
+        left: 10%;
+        bottom: 15px;
+        font-size: 8.8rem;
+        filter: drop-shadow(0 10px 8px #792b2922);
+        z-index: 2;
+      }
+      .reindeer {
+        right: 11%;
+        bottom: 29px;
+        font-size: 5rem;
+        z-index: 2;
+        filter: drop-shadow(0 8px 6px #792b2922);
+      }
+      .gifts {
+        right: 30%;
+        bottom: 6px;
+        z-index: 5;
+        font-size: 3.6rem;
+      }
+      @keyframes santaBob {
+        0%,
+        100% {
+          transform: translate(-50%, 0);
+        }
+        50% {
+          transform: translate(-50%, -10px);
+        }
+      }
+      .countdown {
+        gap: 12px;
+        margin: 20px 0 25px;
+      }
+      .timebox {
+        background: #fff;
+        border: 1px solid #f4cbcf;
+        border-radius: 17px;
+        box-shadow: 0 8px 18px #ba263014;
+        min-width: 88px;
+        padding: 11px;
+      }
+      .timebox strong {
+        color: #b51d32;
+        font-weight: 900;
+      }
+      .timebox small {
+        color: #9c5863;
+        font-weight: 800;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #f1d5d8;
+        border-radius: 27px;
+        box-shadow: 0 15px 44px #ae29301a;
+        backdrop-filter: none;
+        position: relative;
+      }
+      .auth {
+        margin: 65px auto 40px;
+        padding: 35px;
+        overflow: hidden;
+      }
+      .auth:before {
+        content: "";
+        position: absolute;
+        top: -125px;
+        left: calc(50% - 130px);
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: #fff0f2;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .auth > * {
+        position: relative;
+      }
+      .auth h2 {
+        margin: 8px 0;
+      }
+      .auth > p {
+        color: #86646c;
+      }
+      .login-santa {
+        height: 127px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: visible;
+      }
+      .login-santa img {
+        height: 152px;
+        width: 152px;
+        object-fit: contain;
+        filter: drop-shadow(0 6px 9px #b6262933);
+      }
+      .field {
+        color: #702d3a;
+        font-weight: 800;
+      }
+      .input {
+        background: #fffafa;
+        color: #542b32;
+        border: 1px solid #e8c9cc;
+        border-radius: 13px;
+        padding: 13px 15px;
+      }
+      .input:focus {
+        border-color: #c53046;
+        box-shadow: 0 0 0 3px #e03b4a1b;
+      }
+      .input::placeholder {
+        color: #aa9297;
+      }
+      .dashboard-head {
+        padding: 35px 0 24px;
+      }
+      .dashboard-head h2 {
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        margin: 13px 0 8px;
+      }
+      .dashboard-head p {
+        color: #89636d;
+      }
+      .grid {
+        gap: 22px;
+      }
+      .card h2 {
+        margin-bottom: 12px;
+      }
+      .reveal-card {
+        background:
+          radial-gradient(circle at 87% 8%, #ffffff25 0%, transparent 32%),
+          linear-gradient(135deg, #c9233b, #8c0d29);
+        border: 1px solid #b11b31;
+        color: #fff;
+        overflow: hidden;
+      }
+      .reveal-card:before,
+      .reveal-card:after {
+        content: "✳";
+        position: absolute;
+        color: #ffffff1d;
+        font-size: 11rem;
+        pointer-events: none;
+        line-height: 1;
+      }
+      .reveal-card:before {
+        left: 14px;
+        top: -35px;
+      }
+      .reveal-card:after {
+        right: 12px;
+        bottom: -30px;
+      }
+      .reveal-card h2 {
+        color: #fff;
+      }
+      .reveal-card .muted,
+      .reveal-card .slot-explain {
+        color: #ffe8e9;
+      }
+      .reveal-card .gift {
+        filter: drop-shadow(0 9px 7px #620e2344);
+      }
+      .slot-shell {
+        background: linear-gradient(160deg, #8e122d, #5e0c23);
+        border: 4px solid #ffd9de;
+        box-shadow:
+          0 13px 35px #550b2066,
+          inset 0 0 25px #0005;
+      }
+      .slot-header,
+      .slot-lights,
+      .slot-sub {
+        color: #ffebee;
+      }
+      .slot-window {
+        background: white;
+        color: #a5172e;
+        border-color: #f4c3c9;
+      }
+      .slot-window:before {
+        background: linear-gradient(#fff, transparent);
+      }
+      .slot-window:after {
+        background: linear-gradient(transparent, #fff);
+      }
+      .reveal-name {
+        color: #fff;
+      }
+      .wishlist-item {
+        border-bottom: 1px solid #f1dfe1;
+      }
+      .wishlist-item h3 {
+        color: #6d2530;
+      }
+      .wishlist-item p {
+        color: #86626b;
+      }
+      .price {
+        color: #b51e31;
+        font-weight: 750;
+      }
+      .empty,
+      .muted {
+        color: #83616a;
+      }
+      .message {
+        background: #fff5eb;
+        color: #8c4127;
+        border: 1px solid #f3d5b1;
+      }
+      .message.error {
+        background: #fff0f2;
+        border-color: #e898a1;
+        color: #9d1830;
+      }
+      .stat {
+        background: #fff6f7;
+        border: 1px solid #f4dce0;
+      }
+      .stat strong {
+        color: #b71931;
+      }
+      .stat span {
+        color: #8e6271;
+      }
+      .warning {
+        background: #fff1f2;
+        border-color: #efbec3;
+      }
+      .banner {
+        background: #fff;
+        border: 1px solid #e5aab3;
+        color: #b71c30;
+        box-shadow: 0 9px 24px #9f102e1c;
+      }
+      .footer {
+        color: #9b4b57;
+        line-height: 1.8;
+        border-top: 1px solid #edd6d8;
+        margin-top: 48px;
+      }
+      .snowflake {
+        color: #b92e4166;
+        text-shadow: 0 2px #fff;
+      }
+      .spark {
+        filter: drop-shadow(0 3px 2px #fff5);
+      }
+      .status {
+        color: #9f1c2e;
+      }
+      .budget {
+        font-weight: bold;
+        font-size: 25px;
+      }
+      @media (max-width: 760px) {
+        .app {
+          padding: 0 14px 40px;
+        }
+        .topbar {
+          margin-top: 9px;
+          padding: 13px 16px;
+          border-radius: 16px;
+        }
+        .logo {
+          width: 100%;
+          text-align: center;
+        }
+        .actions {
+          width: 100%;
+          justify-content: center;
+        }
+        .hero {
+          padding: 35px 12px 30px;
+          min-height: auto;
+        }
+        .hero:before {
+          border-radius: 23px;
+        }
+        .hero h1 {
+          font-size: clamp(2.2rem, 9vw, 3.4rem);
+        }
+        .scene {
+          height: 225px;
+        }
+        .santa {
+          width: 178px;
+          height: 215px;
+          bottom: 0;
+        }
+        .tree {
+          left: 0;
+          font-size: 6rem;
+        }
+        .reindeer {
+          right: 0;
+          font-size: 3.7rem;
+        }
+        .gifts {
+          right: 27%;
+          font-size: 2.5rem;
+        }
+        .moon {
+          left: 37%;
+          width: 120px;
+          height: 120px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .full {
+          grid-column: 1;
+        }
+        .card {
+          padding: 22px;
+        }
+        .auth {
+          margin: 35px auto;
+        }
+      }
+      @media (max-width: 440px) {
+        .scene {
+          height: 195px;
+        }
+        .santa {
+          width: 155px;
+          height: 190px;
+        }
+        .tree {
+          font-size: 5rem;
+        }
+        .reindeer {
+          font-size: 3rem;
+        }
+        .timebox {
+          min-width: 68px;
+          width: 71px;
+          padding: 8px 5px;
+        }
+        .timebox strong {
+          font-size: 1.45rem;
+        }
+        .hero .date {
+          font-size: 0.7rem;
+        }
+        .slot-shell {
+          padding: 12px;
+        }
+        .slot-name {
+          font-size: 1.35rem;
+        }
+        .admin-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .santa,
+        .tree,
+        .reindeer,
+        .gift {
+          animation: none !important;
+        }
+        .button,
+        .pill {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="lightbar"></div>
+    <div id="snow" aria-hidden="true"></div>
+    <div class="app">
+      <header class="topbar">
+        <a href="/" class="logo">🎄 OFFICE <b>SECRET SANTA</b> 2026</a>
+        <div class="actions">
+          <button class="pill mini" id="musicBtn" aria-label="Toggle music">
+            ♫ Music off</button
+          ><button class="pill mini hidden" id="logoutBtn">Logout ↗</button>
+        </div>
+      </header>
+      <main id="main"></main>
+      <footer class="footer">
+        ONE OFFICE. ONE CHRISTMAS. ONE SECRET SANTA. COUNTLESS SMILES. 🎅
+      </footer>
+    </div>
+
+    <audio id="christmasMusic" loop preload="auto">
+      <source src="/audio/christmas.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      "use strict";
+      const $ = (s, root = document) => root.querySelector(s),
+        main = $("#main"),
+        isOrganizer = location.pathname === "/organizer-control";
+      let csrf = "",
+        user = null,
+        organizer = false,
+        stage = "",
+        myItems = [],
+        recipientItems = [],
+        recipientName = "",
+        revealed = false,
+        generated = true,
+        round = 0,
+        editId = null,
+        drawInProgress = false;
+      let musicOn = false,
+        soundOn = sessionStorage.getItem("soundOff") !== "1",
+        audioContext = null,
+        musicTimer = null;
+      const date = new Date("2026-12-24T00:00:00");
+      function el(tag, cls, text) {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+      function fmtTime() {
+        const now = new Date(),
+          special =
+            now.getFullYear() === 2026 &&
+            now.getMonth() === 11 &&
+            now.getDate() === 24;
+        if (special)
+          return '<div class="banner">🎄 MERRY CHRISTMAS! 🎅<div style="font-size:.9rem;font-weight:400">Today is the day! Time to exchange gifts, spread happiness, and celebrate together!</div></div>';
+        const seconds = Math.max(0, Math.floor((date - now) / 1000)),
+          parts = [
+            Math.floor(seconds / 86400),
+            Math.floor(seconds / 3600) % 24,
+            Math.floor(seconds / 60) % 60,
+            seconds % 60,
+          ];
+        return (
+          '<div class="countdown" aria-label="Christmas countdown">' +
+          parts
+            .map(
+              (n, i) =>
+                '<div class="timebox"><strong>' +
+                String(n).padStart(2, "0") +
+                "</strong><small>" +
+                ["DAYS", "HOURS", "MINUTES", "SECONDS"][i] +
+                "</small></div>",
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function refreshClock() {
+        document.querySelectorAll("[data-clock]").forEach((n) => {
+          n.innerHTML = fmtTime();
+        });
+        const now = new Date();
+        if (
+          now.getFullYear() === 2026 &&
+          now.getMonth() === 11 &&
+          now.getDate() === 24 &&
+          Math.random() < 0.08
+        )
+          confetti(20);
+      }
+      setInterval(refreshClock, 1000);
+      function flash(msg, error = false) {
+        let b = $("#notice");
+        if (!b) {
+          b = el("div", "message");
+          b.id = "notice";
+          main.prepend(b);
+        }
+        b.textContent = msg;
+        b.className = "message" + (error ? " error" : "");
+        b.setAttribute("role", "status");
+      }
+      async function api(path, options = {}) {
+        const res = await fetch("/api" + path, {
+          credentials: "same-origin",
+          ...options,
+          headers: {
+            "content-type": "application/json",
+            ...(options.method && options.method !== "GET"
+              ? { "x-csrf-token": csrf }
+              : {}),
+            ...(options.headers || {}),
+          },
+        });
+        let data;
+        try {
+          data = await res.json();
+        } catch {
+          throw Error("Could not reach Santa’s server.");
+        }
+        if (!res.ok) throw Error(data.error || "Request failed");
+        return data;
+      }
+      function renderLanding() {
+        stage = "landing";
+        $("#logoutBtn").classList.add("hidden");
+        main.innerHTML =
+          '<section class="hero"><div class="eyebrow">✨ A LITTLE MAGIC FOR EVERYONE ✨</div><h1>🎄 The Magic of <span>Christmas</span> Begins Here! 🎅</h1><p class="subtitle">One name. One gift. One magical Christmas.</p><p class="date">OFFICE SECRET SANTA 2026 · CELEBRATION DATE: 24TH DECEMBER 2026</p><p class="budget">🎁 Minimum Gift Budget: ₹300</p><div class="scene" aria-label="Santa, Christmas tree, reindeer and presents"><div class="moon"></div><div class="snow-hill"></div><div class="tree">🎄</div><div class="santa"><img src="/assets/santa.png" alt="Santa Claus carrying a Christmas gift" loading="eager"></div><div class="gifts">🎁</div><div class="reindeer">🦌</div></div><div data-clock></div><button class="button gold" id="enterBtn">🎁 ENTER SANTA’S WORKSHOP</button><p style="margin:20px 0;color:#b8c7d3">A secret to keep. A smile to share. ❤️</p></section>';
+        refreshClock();
+        $("#enterBtn").onclick = () => renderLogin(false);
+      }
+      function renderLogin(admin) {
+        stage = "login";
+        $("#logoutBtn").classList.add("hidden");
+        main.innerHTML =
+          '<section class="auth card"><div class="login-santa" aria-hidden="true"><img src="/assets/santa.png" alt=""></div><h2>' +
+          (admin ? "Santa’s Event Controls" : "Welcome to the Workshop") +
+          "</h2><p>" +
+          (admin
+            ? "Organizer sign-in · Private access"
+            : "Sign in to unwrap your Christmas magic") +
+          '</p><form id="loginForm"><label class="field" for="identifier">' +
+          (admin ? "Organizer email" : "Email or username") +
+          '</label><input class="input" id="identifier" required autocomplete="username" maxlength="254"><label class="field" for="password">Password</label><input class="input" id="password" type="password" required autocomplete="current-password"><button class="button gold wide" type="submit">' +
+          (admin ? "🔐 Open Event Controls" : "🎄 Enter the Workshop") +
+          '</button></form><div class="status" id="formError" role="alert"></div>' +
+          (admin
+            ? ""
+            : '<p style="margin:10px 0;text-align:center"><button class="pill mini" id="homeBtn">← Back to Christmas</button></p>') +
+          "</section>";
+        if (!admin) $("#homeBtn").onclick = renderLanding;
+        $("#loginForm").onsubmit = async (e) => {
+          e.preventDefault();
+          const button = $("#loginForm button");
+          button.disabled = true;
+          $("#formError").textContent = "";
+          try {
+            const data = await api(admin ? "/organizer/login" : "/auth/login", {
+              method: "POST",
+              body: JSON.stringify({
+                identifier: $("#identifier").value,
+                password: $("#password").value,
+              }),
+            });
+            csrf = data.csrfToken;
+            if (admin) {
+              organizer = true;
+              await loadOrganizer();
+            } else {
+              user = { name: data.name };
+              await loadDashboard();
+            }
+          } catch (err) {
+            $("#formError").textContent = err.message;
+            $("#formError").style.color = "#ffc7c7";
+          } finally {
+            button.disabled = false;
+          }
+        };
+      }
+      async function loadDashboard() {
+        stage = "dashboard";
+        const [status, wishes] = await Promise.all([
+          api("/santa/status"),
+          api("/wishlist/me"),
+        ]);
+        generated = true;
+        revealed = status.revealed;
+        round = status.round;
+        myItems = wishes.items;
+        recipientName = status.name || "";
+        recipientItems = [];
+        renderDashboard();
+        if (recipientName) await loadRecipient();
+      }
+      function renderDashboard() {
+        stage = "dashboard";
+        $("#logoutBtn").classList.remove("hidden");
+        main.innerHTML =
+          '<section class="dashboard-head"><div class="eyebrow">🎄 YOUR PRIVATE CHRISTMAS CORNER</div><h2 id="welcome"></h2><p>Wishing you a season full of surprises and smiles ✨</p><div data-clock></div></section><div class="grid"><section class="card reveal-card full" id="revealCard"><div class="gift">🎁</div><h2>Your Secret Santa Draw</h2><div id="revealArea"></div></section><section class="card"><h2>🎁 My Christmas Wishlist</h2><p class="muted">Add hints to help your Secret Santa find the perfect gift!</p><div id="myList"></div><button class="button green mini" id="addWish">+ Add a wish</button><form id="wishForm" class="hidden"><label class="field" for="wishName">Gift idea</label><input class="input" maxlength="140" required id="wishName"><label class="field" for="wishDesc">Description (optional)</label><textarea class="input" maxlength="1000" id="wishDesc"></textarea><label class="field" for="wishUrl">Product link (optional)</label><input class="input" id="wishUrl" type="url" maxlength="1200" placeholder="https://..."><label class="field" for="wishBudget">Budget (optional)</label><input class="input" id="wishBudget" type="number" min="0" max="100000000" step="0.01" placeholder="Amount"><div class="smallrow" style="margin-top:10px"><button class="button green mini" type="submit">Save wish</button><button class="pill mini" type="button" id="cancelWish">Cancel</button></div></form></section><section class="card"><h2>🎅 My Recipient’s Wishlist</h2><p class="muted" id="recipientHint"></p><div id="recipientList"></div></section></div>';
+        $("#welcome").textContent =
+          "Welcome to Santa’s Workshop, " + user.name + "! 🎄";
+        refreshClock();
+        renderReveal();
+        renderMyList();
+        renderRecipient();
+        $("#addWish").onclick = () => showWishForm();
+        $("#cancelWish").onclick = () => $("#wishForm").classList.add("hidden");
+        $("#wishForm").onsubmit = saveWish;
+      }
+      function drawSlot(name, rolling = false) {
+        const shell = el("div", "slot-shell"),
+          header = el("div", "slot-header", "✦ SECRET SANTA DRAW ✦"),
+          win = el("div", "slot-window"),
+          word = el("div", "slot-name" + (rolling ? " spinning" : ""), name),
+          lights = el("div", "slot-lights", "● ● ● ● ● ● ●");
+        win.append(word);
+        shell.append(header, win, lights);
+        return { shell, word };
+      }
+      function renderReveal() {
+        const area = $("#revealArea");
+        if (!area) return;
+        area.replaceChildren();
+        if (recipientName) {
+          area.append(
+            el("p", "slot-sub", "🎉 YOU ARE THE SECRET SANTA FOR..."),
+          );
+          area.append(drawSlot(recipientName).shell);
+          area.append(
+            el("p", "", "Keep it secret, and make their Christmas magical! 🎁"),
+          );
+          return;
+        }
+        area.append(
+          el("p", "muted", "One click. One mystery name. Yours to keep!"),
+        );
+        const btn = el("button", "button gold", "🎰 DRAW MY SECRET SANTA NAME");
+        btn.onclick = revealName;
+        area.append(btn);
+        area.append(
+          el(
+            "p",
+            "slot-explain",
+            "Your name is drawn once and saved privately. The button disappears afterward.",
+          ),
+        );
+      }
+      async function slotAnimation(name) {
+        const area = $("#revealArea");
+        if (!area) return;
+        area.replaceChildren();
+        area.append(el("p", "slot-sub", "🎰 THE MAGIC REELS ARE SPINNING..."));
+        const slot = drawSlot("❄ MYSTERY ❄", true);
+        area.append(slot.shell);
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          slot.word.classList.remove("spinning");
+          slot.word.textContent = name;
+          return;
+        }
+        // Reels show festive placeholders, not other employees' private names.
+        const words = [
+          "🎁 SURPRISE 🎁",
+          "✨ WHO COULD IT BE? ✨",
+          "🎄 HO HO HO 🎄",
+          "❄ MYSTERY ❄",
+          "🎅 SANTA SAYS...",
+        ];
+        const start = performance.now();
+        let i = 0;
+        await new Promise((resolve) => {
+          const timer = setInterval(() => {
+            slot.word.textContent = words[i++ % words.length];
+            if (performance.now() - start > 2300) {
+              clearInterval(timer);
+              slot.word.classList.remove("spinning");
+              slot.word.textContent = name;
+              slot.word.animate(
+                [
+                  { transform: "scale(.8)", opacity: 0.2 },
+                  { transform: "scale(1.09)", opacity: 1 },
+                  { transform: "scale(1)", opacity: 1 },
+                ],
+                { duration: 520, easing: "ease-out" },
+              );
+              resolve();
+            }
+          }, 90);
+        });
+      }
+      async function revealName() {
+        if (drawInProgress || recipientName) return;
+        drawInProgress = true;
+        const btn = $("#revealArea button");
+        if (btn) btn.disabled = true;
+        try {
+          const response = await api("/santa/reveal", {
+            method: "POST",
+            body: "{}",
+          });
+          await slotAnimation(response.name);
+          recipientName = response.name;
+          revealed = true;
+          round = response.round;
+          renderReveal();
+          confetti(105);
+          bell();
+          await loadRecipient();
+        } catch (e) {
+          flash(e.message, true);
+          await loadDashboard().catch(() => {});
+        } finally {
+          drawInProgress = false;
+        }
+      }
+      function itemCard(item, own) {
+        const box = el("div", "wishlist-item"),
+          left = el("div");
+        left.append(el("h3", "", item.name));
+        if (item.description) left.append(el("p", "", item.description));
+        if (item.budget !== null && item.budget !== undefined)
+          left.append(
+            el(
+              "div",
+              "price",
+              "Budget: " + Number(item.budget).toLocaleString(),
+            ),
+          );
+        if (item.url) {
+          const link = el("a", "", "View gift idea ↗");
+          link.href = item.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer nofollow";
+          left.append(link);
+        }
+        box.append(left);
+        if (own) {
+          const controls = el("div", "smallrow list-actions"),
+            edit = el("button", "pill mini", "✏️"),
+            del = el("button", "pill mini", "🗑");
+          edit.setAttribute("aria-label", "Edit " + item.name);
+          del.setAttribute("aria-label", "Delete " + item.name);
+          edit.onclick = () => showWishForm(item);
+          del.onclick = async () => {
+            if (!confirm("Remove this wish?")) return;
+            try {
+              const data = await api(
+                "/wishlist/me/" + encodeURIComponent(item._id),
+                { method: "DELETE", body: "{}" },
+              );
+              myItems = data.items;
+              renderMyList();
+            } catch (e) {
+              flash(e.message, true);
+            }
+          };
+          controls.append(edit, del);
+          box.append(controls);
+        }
+        return box;
+      }
+      function renderMyList() {
+        const list = $("#myList");
+        if (!list) return;
+        list.replaceChildren();
+        if (!myItems.length)
+          list.append(
+            el(
+              "p",
+              "empty",
+              "Your wishlist is a blank page of possibilities ✨",
+            ),
+          );
+        for (const item of myItems) list.append(itemCard(item, true));
+      }
+      function renderRecipient() {
+        const hint = $("#recipientHint"),
+          list = $("#recipientList");
+        if (!hint || !list) return;
+        list.replaceChildren();
+        if (!revealed) {
+          hint.textContent =
+            "🎄 Your Christmas surprise is waiting! Reveal your recipient to unlock their wishlist.";
+          return;
+        }
+        if (!recipientName) {
+          hint.textContent =
+            "Tap the reveal button to see your recipient and their wishes.";
+          return;
+        }
+        hint.textContent =
+          "🎁 Here’s what your Secret Santa recipient is wishing for!";
+        if (!recipientItems.length)
+          list.append(
+            el(
+              "p",
+              "empty",
+              "No wishes shared yet. Check back for gift inspiration!",
+            ),
+          );
+        recipientItems.forEach((item) => list.append(itemCard(item, false)));
+      }
+      async function loadRecipient() {
+        try {
+          const data = await api("/wishlist/recipient");
+          if (data.round !== round) return;
+          recipientItems = data.items;
+          renderRecipient();
+        } catch (e) {
+          flash(e.message, true);
+        }
+      }
+      function showWishForm(item) {
+        editId = item ? item._id : null;
+        $("#wishForm").classList.remove("hidden");
+        $("#wishName").value = item?.name || "";
+        $("#wishDesc").value = item?.description || "";
+        $("#wishUrl").value = item?.url || "";
+        $("#wishBudget").value = item?.budget ?? "";
+        $("#wishName").focus();
+      }
+      async function saveWish(e) {
+        e.preventDefault();
+        const payload = {
+          name: $("#wishName").value,
+          description: $("#wishDesc").value,
+          url: $("#wishUrl").value,
+          budget:
+            $("#wishBudget").value === ""
+              ? null
+              : Number($("#wishBudget").value),
+        };
+        const btn = $("#wishForm button[type=submit]");
+        btn.disabled = true;
+        try {
+          const data = await api(
+            "/wishlist/me" + (editId ? "/" + encodeURIComponent(editId) : ""),
+            { method: editId ? "PUT" : "POST", body: JSON.stringify(payload) },
+          );
+          myItems = data.items;
+          renderMyList();
+          $("#wishForm").classList.add("hidden");
+        } catch (e) {
+          flash(e.message, true);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+      async function loadOrganizer() {
+        stage = "organizer";
+        organizer = true;
+        const s = await api("/organizer/status");
+        csrf = s.csrfToken;
+        $("#logoutBtn").classList.remove("hidden");
+        main.innerHTML =
+          '<section class="card"><div class="eyebrow">🔐 PRIVATE ORGANIZER ACCESS</div><h2>🎅 Secret Santa Event Controls</h2><p class="muted">Only aggregate counts are available here. No recipient mappings or wishlists are visible.</p><div class="admin-grid" id="stats"></div><div class="warning"><h3>🔄 RESET & SHUFFLE ALL NAMES</h3><p>This will change <strong>everyone’s</strong> assigned recipient, reset all reveals, and preserve all wishlists. Employees cannot choose their own recipient.</p><p class="muted">For two participants, a different valid assignment is mathematically impossible; a reshuffle will be refused.</p><button class="button" id="reshuffle">' +
+          (s.generated
+            ? "🔄 RESET & SHUFFLE ALL NAMES"
+            : "🎁 GENERATE FIRST ASSIGNMENTS") +
+          "</button></div></section>";
+        const stats = $("#stats");
+        for (const [label, value] of [
+          ["Participants", s.participants],
+          ["Current round", s.round],
+          ["Assignments", s.total],
+          ["Revealed", s.revealed],
+          ["Unrevealed", s.unrevealed],
+        ]) {
+          const stat = el("div", "stat"),
+            v = el("strong", "", String(value));
+          stat.append(v, el("span", "", label));
+          stats.append(stat);
+        }
+        $("#reshuffle").onclick = async () => {
+          if (
+            !confirm(
+              "Are you sure? ALL existing assignments will be invalidated and every employee will receive a new random recipient. All reveals reset.",
+            )
+          )
+            return;
+          const typed = prompt(
+            "Extra confirmation: type RESHUFFLE ALL to continue",
+          );
+          if (typed !== "RESHUFFLE ALL") {
+            flash("Reshuffle cancelled.");
+            return;
+          }
+          const btn = $("#reshuffle");
+          btn.disabled = true;
+          try {
+            const response = await api("/organizer/reset-and-reshuffle", {
+              method: "POST",
+              body: JSON.stringify({ confirmation: typed }),
+            });
+            await loadOrganizer();
+            flash("🎄 " + response.message);
+          } catch (e) {
+            flash(e.message, true);
+            btn.disabled = false;
+          }
+        };
+      }
+      $("#logoutBtn").onclick = async () => {
+        try {
+          await api(organizer ? "/organizer/logout" : "/auth/logout", {
+            method: "POST",
+            body: "{}",
+          });
+          user = null;
+          organizer = false;
+          csrf = "";
+          const data = await api("/auth/me");
+          csrf = data.csrfToken;
+          isOrganizer ? renderLogin(true) : renderLanding();
+        } catch (e) {
+          flash(e.message, true);
+        }
+      };
+      function snow() {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const host = $("#snow");
+        for (let i = 0; i < 45; i++) {
+          const n = el("span", "snowflake", "❄");
+          n.style.left = Math.random() * 100 + "vw";
+          n.style.fontSize = 6 + Math.random() * 13 + "px";
+          n.style.opacity = 0.2 + Math.random() * 0.5;
+          n.style.animationDuration = 9 + Math.random() * 18 + "s";
+          n.style.animationDelay = -Math.random() * 25 + "s";
+          host.append(n);
+        }
+      }
+      function confetti(count) {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const shapes = ["❄", "✨", "🎉", "⭐", "🎄"];
+        for (let i = 0; i < count; i++) {
+          const n = el(
+            "div",
+            "spark",
+            shapes[Math.floor(Math.random() * shapes.length)],
+          );
+          n.style.left = Math.random() * 100 + "vw";
+          n.style.fontSize = 10 + Math.random() * 17 + "px";
+          n.style.animationDelay = Math.random() * 1.5 + "s";
+          n.style.animationDuration = 2 + Math.random() * 2 + "s";
+          document.body.append(n);
+          setTimeout(() => n.remove(), 5100);
+        }
+      }
+      function ctx() {
+        if (!audioContext)
+          audioContext = new (
+            window.AudioContext || window.webkitAudioContext
+          )();
+        if (audioContext.state === "suspended") audioContext.resume();
+        return audioContext;
+      }
+      function note(f, d = 0.22, volume = 0.035) {
+        const a = ctx(),
+          o = a.createOscillator(),
+          g = a.createGain();
+        o.type = "sine";
+        o.frequency.value = f;
+        g.gain.setValueAtTime(volume, a.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + d);
+        o.connect(g);
+        g.connect(a.destination);
+        o.start();
+        o.stop(a.currentTime + d);
+      }
+      function bell() {
+        [784, 988, 1175].forEach((f, i) =>
+          setTimeout(() => note(f, 0.6, 0.06), i * 140),
+        );
+      }
+
+      function updateAudio() {
+        const music = document.getElementById("christmasMusic");
+
+        if (!music) return;
+
+        music.volume = 0.25;
+
+        if (musicOn) {
+          music
+            .play()
+            .then(() => {
+              $("#musicBtn").textContent = "♫ Music on";
+            })
+            .catch(() => {
+              musicOn = false;
+              $("#musicBtn").textContent = "♫ Music off";
+            });
+        } else {
+          music.pause();
+          $("#musicBtn").textContent = "♫ Music off";
+        }
+      }
+      $("#musicBtn").onclick = () => {
+        musicOn = !musicOn;
+        updateAudio();
+      };
+
+      async function boot() {
+        snow();
+        updateAudio();
+        try {
+          const state = await api("/auth/me");
+          csrf = state.csrfToken;
+          user = state.user;
+          if (isOrganizer) {
+            try {
+              await loadOrganizer();
+            } catch {
+              renderLogin(true);
+            }
+          } else if (user?.role === "employee") await loadDashboard();
+          else renderLanding();
+        } catch (e) {
+          renderLanding();
+          flash("Unable to connect to Santa’s server. " + e.message, true);
+        }
+      }
+      boot();
+    </script>
+  </body>
+</html>

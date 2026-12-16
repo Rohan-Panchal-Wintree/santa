@@ -1043,6 +1043,38 @@
         color: #b51e31;
         font-weight: 750;
       }
+      .wish-preference {
+        margin: 9px 0;
+        max-width: 220px;
+      }
+      .wish-preference-label {
+        display: block;
+        color: #a81829;
+        font-size: 0.85rem;
+        font-weight: 750;
+      }
+      .wish-preference-track {
+        display: block;
+        height: 7px;
+        margin-top: 5px;
+        border-radius: 999px;
+        background: #f7e3e7;
+        overflow: hidden;
+      }
+      .wish-preference-fill {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(135deg, #d72a3d, #a70c25);
+      }
+      .wish-preference-unset,
+      .wish-preference-help {
+        display: block;
+        margin: 8px 0;
+        color: #83616a;
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
       .empty,
       .muted {
         color: #83616a;
@@ -1413,7 +1445,7 @@
         stage = "dashboard";
         $("#logoutBtn").classList.remove("hidden");
         main.innerHTML =
-          '<section class="dashboard-head"><div class="eyebrow">🎄 YOUR PRIVATE CHRISTMAS CORNER</div><h2 id="welcome"></h2><p>Wishing you a season full of surprises and smiles ✨</p><div data-clock></div></section><div class="grid"><section class="card reveal-card full" id="revealCard"><div class="gift">🎁</div><h2>Your Secret Santa Draw</h2><div id="revealArea"></div></section><section class="card"><h2>🎁 My Christmas Wishlist</h2><p class="muted">Add hints to help your Secret Santa find the perfect gift!</p><div id="myList"></div><button class="button green mini" id="addWish">+ Add a wish</button><form id="wishForm" class="hidden"><label class="field" for="wishName">Gift idea</label><input class="input" maxlength="140" required id="wishName"><label class="field" for="wishDesc">Description (optional)</label><textarea class="input" maxlength="1000" id="wishDesc"></textarea><label class="field" for="wishUrl">Product link (optional)</label><input class="input" id="wishUrl" type="url" maxlength="1200" placeholder="https://..."><label class="field" for="wishBudget">Budget (optional)</label><input class="input" id="wishBudget" type="number" min="0" max="100000000" step="0.01" placeholder="Amount"><div class="smallrow" style="margin-top:10px"><button class="button green mini" type="submit">Save wish</button><button class="pill mini" type="button" id="cancelWish">Cancel</button></div></form></section><section class="card"><h2>🎅 My Recipient’s Wishlist</h2><p class="muted" id="recipientHint"></p><div id="recipientList"></div></section></div>';
+          '<section class="dashboard-head"><div class="eyebrow">🎄 YOUR PRIVATE CHRISTMAS CORNER</div><h2 id="welcome"></h2><p>Wishing you a season full of surprises and smiles ✨</p><div data-clock></div></section><div class="grid"><section class="card reveal-card full" id="revealCard"><div class="gift">🎁</div><h2>Your Secret Santa Draw</h2><div id="revealArea"></div></section><section class="card"><h2>🎁 My Christmas Wishlist</h2><p class="muted">Add hints to help your Secret Santa find the perfect gift!</p><p class="wish-preference-help">Add a preference percentage to show which gifts you want most. Use ✏️ to update an existing wish.</p><div id="myList"></div><button class="button green mini" id="addWish">+ Add a wish</button><form id="wishForm" class="hidden"><label class="field" for="wishName">Gift idea</label><input class="input" maxlength="140" required id="wishName"><label class="field" for="wishDesc">Description (optional)</label><textarea class="input" maxlength="1000" id="wishDesc"></textarea><label class="field" for="wishUrl">Product link (optional)</label><input class="input" id="wishUrl" type="url" maxlength="1200" placeholder="https://..."><label class="field" for="wishBudget">Budget (optional)</label><input class="input" id="wishBudget" type="number" min="0" max="100000000" step="0.01" placeholder="Amount"><label class="field" for="wishPreference">Preference (0–100%) — optional</label><input class="input" id="wishPreference" type="number" min="0" max="100" step="1" placeholder="e.g. 90" aria-describedby="wishPreferenceHelp"><small class="wish-preference-help" id="wishPreferenceHelp">Higher means you want it more. Scores do not need to total 100%. Leave blank to keep it unset.</small><div class="smallrow" style="margin-top:10px"><button class="button green mini" type="submit">Save wish</button><button class="pill mini" type="button" id="cancelWish">Cancel</button></div></form></section><section class="card"><h2>🎅 My Recipient’s Wishlist</h2><p class="muted" id="recipientHint"></p><div id="recipientList"></div></section></div>';
         $("#welcome").textContent =
           "Welcome to Santa’s Workshop, " + user.name + "! 🎄";
         refreshClock();
@@ -1542,6 +1574,31 @@
               "Budget: " + Number(item.budget).toLocaleString(),
             ),
           );
+        if (
+          Number.isInteger(item.preferencePercent) &&
+          item.preferencePercent >= 0 &&
+          item.preferencePercent <= 100
+        ) {
+          const preference = el("div", "wish-preference"),
+            track = el("span", "wish-preference-track"),
+            fill = el("span", "wish-preference-fill");
+          preference.append(
+            el(
+              "span",
+              "wish-preference-label",
+              "Preference: " + item.preferencePercent + "%",
+            ),
+          );
+          track.setAttribute("aria-hidden", "true");
+          fill.style.width = item.preferencePercent + "%";
+          track.append(fill);
+          preference.append(track);
+          left.append(preference);
+        } else {
+          left.append(
+            el("span", "wish-preference-unset", "Preference not set"),
+          );
+        }
         if (item.url) {
           const link = el("a", "", "View gift idea ↗");
           link.href = item.url;
@@ -1605,7 +1662,7 @@
           return;
         }
         hint.textContent =
-          "🎁 Here’s what your Secret Santa recipient is wishing for!";
+          "🎁 Here’s what your Secret Santa recipient is wishing for! Higher preference percentages show what they want most.";
         if (!recipientItems.length)
           list.append(
             el(
@@ -1633,6 +1690,7 @@
         $("#wishDesc").value = item?.description || "";
         $("#wishUrl").value = item?.url || "";
         $("#wishBudget").value = item?.budget ?? "";
+        $("#wishPreference").value = item?.preferencePercent ?? "";
         $("#wishName").focus();
       }
       async function saveWish(e) {
@@ -1645,6 +1703,10 @@
             $("#wishBudget").value === ""
               ? null
               : Number($("#wishBudget").value),
+          preferencePercent:
+            $("#wishPreference").value === ""
+              ? null
+              : Number($("#wishPreference").value),
         };
         const btn = $("#wishForm button[type=submit]");
         btn.disabled = true;

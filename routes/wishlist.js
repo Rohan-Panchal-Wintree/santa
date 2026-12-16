@@ -7,7 +7,14 @@ function validate(v){if(!v||typeof v.name!=='string'||!v.name.trim()||v.name.len
  if(typeof description!=='string'||description.length>1000||typeof url!=='string'||url.length>1200)throw Object.assign(new Error('Description or link is too long.'),{status:400});
  if(url){let parsed;try{parsed=new URL(url)}catch{}if(!parsed||!['https:','http:'].includes(parsed.protocol)||parsed.username||parsed.password)throw Object.assign(new Error('Please enter a valid HTTPS or HTTP product link.'),{status:400});}
  if(budget!==null&&(typeof budget!=='number'||!Number.isFinite(budget)||budget<0||budget>100000000))throw Object.assign(new Error('Budget must be a positive number.'),{status:400});
- return {name:v.name.trim(),description:description.trim(),url:url.trim(),budget};}
+ const item={name:v.name.trim(),description:description.trim(),url:url.trim(),budget};
+ // Older clients omit this field: preserve any saved score on edit. Null explicitly clears it.
+ if(Object.prototype.hasOwnProperty.call(v,'preferencePercent')){
+  const preference=v.preferencePercent;
+  if(preference!==null&&(typeof preference!=='number'||!Number.isInteger(preference)||preference<0||preference>100))throw Object.assign(new Error('Preference must be a whole number from 0 to 100, or left blank.'),{status:400});
+  item.preferencePercent=preference;
+ }
+ return item;}
 router.get('/me',async(req,res,next)=>{try{const doc=await Wishlist.findOne({eventId:eventId(),employeeId:req.user._id});res.json({items:doc?.items||[]});}catch(e){next(e)}});
 router.post('/me',csrf,async(req,res,next)=>{try{const item=validate(req.body);let doc=await Wishlist.findOneAndUpdate({eventId:eventId(),employeeId:req.user._id},{$setOnInsert:{eventId:eventId(),employeeId:req.user._id}},{upsert:true,new:true});
  if(doc.items.length>=30)return res.status(400).json({error:'Wishlists may contain up to 30 items.'});
