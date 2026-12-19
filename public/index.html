@@ -1241,6 +1241,292 @@
           transition: none;
         }
       }
+      /* Celebration-day additions. The ordinary theme stays untouched. */
+      body.celebration-day {
+        background:
+          radial-gradient(ellipse at 12% 8%, #f2525b66, transparent 42%),
+          radial-gradient(ellipse at 91% 35%, #e42e5166, transparent 45%),
+          linear-gradient(155deg, #a91231 0%, #770b27 55%, #490b21 100%);
+      }
+      body.celebration-day:before {
+        opacity: 0.42;
+        background-image: radial-gradient(#fff7 1px, transparent 1px);
+        background-size: 32px 32px;
+      }
+      .celebration-day .lightbar {
+        background: repeating-linear-gradient(
+          135deg,
+          #fff9f5 0 14px,
+          #fff9f5 14px 24px,
+          #d0273d 24px 38px,
+          #d0273d 38px 48px
+        );
+        border-bottom-color: #fff5;
+      }
+      .celebration-day .topbar {
+        border-color: #ffffffb8;
+        background: #fffdfbf5;
+        box-shadow: 0 12px 32px #35031538;
+      }
+      .celebration-day .celebration-welcome {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 180px;
+        align-items: center;
+        gap: 20px;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        margin: 24px 0 0;
+        padding: 26px 34px;
+        border: 1px solid #ffd9df99;
+        border-radius: 27px;
+        color: #fffaf7;
+        background:
+          radial-gradient(circle at 91% 48%, #ffcbc644, transparent 34%),
+          linear-gradient(115deg, #d32a43, #a20f31 62%, #7f0a29);
+        box-shadow:
+          0 18px 45px #3b041d38,
+          inset 0 1px #fff3;
+        animation: celebrationWelcomeIn 0.6s ease-out both;
+      }
+      .celebration-day .celebration-welcome[hidden] {
+        display: none !important;
+      }
+      .celebration-day .celebration-welcome:before,
+      .celebration-day .celebration-welcome:after {
+        content: "✧";
+        position: absolute;
+        z-index: -1;
+        color: #fff6;
+        line-height: 1;
+        pointer-events: none;
+      }
+      .celebration-day .celebration-welcome:before {
+        font-size: 9rem;
+        right: 190px;
+        top: -37px;
+        transform: rotate(-14deg);
+      }
+      .celebration-day .celebration-welcome:after {
+        font-size: 5rem;
+        right: -14px;
+        bottom: -7px;
+      }
+      .celebration-day .celebration-welcome-copy {
+        min-width: 0;
+      }
+      .celebration-day .celebration-kicker {
+        margin: 0 0 9px;
+        color: #ffedf0;
+        font-size: 0.72rem;
+        font-weight: 850;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+      .celebration-day #celebrationWelcomeTitle {
+        margin: 0 0 11px;
+        color: #fff;
+        font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+        line-height: 1.12;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+      }
+      .celebration-day .celebration-welcome-message {
+        max-width: 610px;
+        margin: 0;
+        color: #fff0f1;
+        font-size: 0.98rem;
+        line-height: 1.55;
+      }
+      .celebration-day .celebration-date-tag {
+        display: inline-block;
+        margin-top: 14px;
+        padding: 5px 11px;
+        border: 1px solid #ffffff61;
+        border-radius: 999px;
+        color: #fff;
+        background: #ffffff15;
+        font-size: 0.73rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+      }
+      .celebration-day .celebration-welcome-art {
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        position: relative;
+      }
+      .celebration-day .celebration-welcome-art:before {
+        content: "";
+        position: absolute;
+        inset: 12% 2%;
+        z-index: -1;
+        border: 1px solid #fff5;
+        border-radius: 50%;
+        background: #ffffff14;
+        box-shadow: 0 0 0 14px #ffffff08;
+      }
+      .celebration-day .celebration-welcome-art img {
+        display: block;
+        width: 180px;
+        max-width: 100%;
+        height: 185px;
+        object-fit: contain;
+        filter: drop-shadow(0 8px 9px #47031666);
+      }
+      .celebration-day .hero:before {
+        border-color: #ffffff55;
+        background:
+          radial-gradient(ellipse at 50% 62%, #ee6a6a30, transparent 60%),
+          linear-gradient(145deg, #b51939ed, #7d0c2bec);
+        box-shadow: 0 22px 70px #39031633;
+      }
+      .celebration-day .hero h1 {
+        color: #fff;
+        text-shadow: 0 3px 24px #59062055;
+      }
+      .celebration-day .hero h1 span {
+        color: #ffd7de;
+      }
+      .celebration-day .hero .subtitle,
+      .celebration-day .hero .date,
+      .celebration-day .hero .budget {
+        color: #fff2f3;
+      }
+      .celebration-day .hero .eyebrow,
+      .celebration-day .dashboard-head .eyebrow {
+        background: #fff9f7;
+        border-color: #fff;
+        color: #a51531;
+      }
+      .celebration-day .hero > .button {
+        background: #fff9f7;
+        border-color: #fff;
+        color: #a30e2e;
+        box-shadow: 0 10px 27px #42051b44;
+      }
+      .celebration-day .hero > .button:hover {
+        background: #ffe8ed;
+      }
+      .celebration-day .dashboard-head h2,
+      .celebration-day .dashboard-head > p {
+        color: #fff4f5;
+      }
+      .celebration-day .card {
+        border-color: #f5ccd3;
+        box-shadow: 0 15px 44px #30071830;
+      }
+      .celebration-day .reveal-card {
+        border-color: #ffffff6b;
+        background: linear-gradient(135deg, #cf2443, #800b2d);
+      }
+      .celebration-day .celebration-clock {
+        position: relative;
+        max-width: 620px;
+        margin: 20px auto 25px;
+        padding: 18px 22px;
+        border: 1px solid #ffd5de;
+        border-radius: 19px;
+        color: #86203a;
+        background: #fffaf8;
+        box-shadow: 0 10px 30px #3d051e20;
+        text-align: center;
+      }
+      .celebration-day .celebration-clock-title {
+        margin: 0 0 5px;
+        color: #a81131;
+        font-size: 1.15rem;
+        font-weight: 850;
+        line-height: 1.3;
+      }
+      .celebration-day .celebration-clock-message {
+        margin: 0;
+        color: #7e4655;
+        font-size: 0.88rem;
+      }
+      .celebration-day .celebration-steps {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 13px;
+      }
+      .celebration-day .celebration-steps span {
+        padding: 4px 9px;
+        border: 1px solid #f2d5dc;
+        border-radius: 8px;
+        color: #96223c;
+        background: #fff0f3;
+        font-size: 0.75rem;
+        font-weight: 650;
+      }
+      .celebration-day .snowflake {
+        color: #ffffffb3;
+        text-shadow: none;
+      }
+      .celebration-day .footer {
+        color: #ffe1e7;
+        border-top-color: #ffffff40;
+      }
+      @keyframes celebrationWelcomeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 760px) {
+        .celebration-day .celebration-welcome {
+          grid-template-columns: minmax(0, 1fr) 120px;
+          gap: 12px;
+          margin-top: 18px;
+          padding: 22px;
+          border-radius: 22px;
+        }
+        .celebration-day .celebration-welcome-art img {
+          width: 120px;
+          height: 145px;
+        }
+        .celebration-day .celebration-welcome-message {
+          font-size: 0.91rem;
+        }
+        .celebration-day .celebration-welcome:before {
+          right: 105px;
+          font-size: 6rem;
+        }
+      }
+      @media (max-width: 500px) {
+        .celebration-day .celebration-welcome {
+          grid-template-columns: minmax(0, 1fr);
+          padding: 22px 20px;
+        }
+        .celebration-day .celebration-welcome-art {
+          display: none;
+        }
+        .celebration-day #celebrationWelcomeTitle {
+          font-size: 1.85rem;
+          max-width: 280px;
+        }
+        .celebration-day .celebration-welcome:before {
+          right: -10px;
+          top: -18px;
+          color: #fff2;
+        }
+        .celebration-day .celebration-clock {
+          padding: 16px 14px;
+        }
+        .celebration-day .celebration-steps {
+          gap: 6px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .celebration-day .celebration-welcome {
+          animation: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1255,6 +1541,36 @@
           ><button class="pill mini hidden" id="logoutBtn">Logout ↗</button>
         </div>
       </header>
+      <!-- Hidden on ordinary days; revealed by the shared celebration date. -->
+      <section
+        id="celebrationWelcome"
+        class="celebration-welcome"
+        aria-labelledby="celebrationWelcomeTitle"
+        hidden
+      >
+        <div class="celebration-welcome-copy">
+          <p class="celebration-kicker">
+            🎄 Our office. Our Christmas. Our big day.
+          </p>
+          <h2 id="celebrationWelcomeTitle">Hey, the day is here!</h2>
+          <p class="celebration-welcome-message">
+            It’s time to surprise your recipient! Get your gifts ready, keep the
+            surprise a secret, and make someone’s Christmas a little brighter.
+          </p>
+          <div class="celebration-date-tag">
+            Let the gift exchange begin! 🎁
+          </div>
+        </div>
+        <div class="celebration-welcome-art" aria-hidden="true">
+          <img
+            src="/assets/santa.png"
+            alt=""
+            width="180"
+            height="185"
+            loading="lazy"
+          />
+        </div>
+      </section>
       <main id="main"></main>
       <footer class="footer">
         ONE OFFICE. ONE CHRISTMAS. ONE SECRET SANTA. COUNTLESS SMILES. 🎅
@@ -1286,21 +1602,25 @@
         soundOn = sessionStorage.getItem("soundOff") !== "1",
         audioContext = null,
         musicTimer = null;
+      // One celebration date for both the countdown and the special-day theme.
+      // Uses the visitor's local midnight, matching the original countdown.
       const date = new Date("2026-12-24T00:00:00");
+      const celebrationEnd = new Date(date);
+      celebrationEnd.setDate(celebrationEnd.getDate() + 1);
+      let celebrationConfettiShown = false;
       function el(tag, cls, text) {
         const node = document.createElement(tag);
         if (cls) node.className = cls;
         if (text !== undefined) node.textContent = text;
         return node;
       }
-      function fmtTime() {
-        const now = new Date(),
-          special =
-            now.getFullYear() === 2026 &&
-            now.getMonth() === 11 &&
-            now.getDate() === 24;
-        if (special)
-          return '<div class="banner">🎄 MERRY CHRISTMAS! 🎅<div style="font-size:.9rem;font-weight:400">Today is the day! Time to exchange gifts, spread happiness, and celebrate together!</div></div>';
+      function isCelebrationDay(now = new Date()) {
+        return now >= date && now < celebrationEnd;
+      }
+      function fmtTime(now = new Date()) {
+        if (isCelebrationDay(now)) {
+          return '<div class="celebration-clock" role="status"><p class="celebration-clock-title">🎁 It’s gift-exchange day!</p><p class="celebration-clock-message">The wait is over! Let the gifting magic begin and make this Christmas unforgettable. ✨</p><div class="celebration-steps"><span>01 · Wrap your gift</span><span>02 · Surprise your recipient</span><span>03 · Share a smile</span></div></div>';
+        }
         const seconds = Math.max(0, Math.floor((date - now) / 1000)),
           parts = [
             Math.floor(seconds / 86400),
@@ -1324,18 +1644,33 @@
         );
       }
       function refreshClock() {
-        document.querySelectorAll("[data-clock]").forEach((n) => {
-          n.innerHTML = fmtTime();
-        });
         const now = new Date();
+        const celebrating = isCelebrationDay(now);
         if (
-          now.getFullYear() === 2026 &&
-          now.getMonth() === 11 &&
-          now.getDate() === 24 &&
-          Math.random() < 0.08
-        )
-          confetti(20);
+          document.body.classList.contains("celebration-day") !== celebrating
+        ) {
+          document.body.classList.toggle("celebration-day", celebrating);
+        }
+        const celebrationWelcome =
+          document.getElementById("celebrationWelcome");
+        if (celebrationWelcome && celebrationWelcome.hidden === celebrating) {
+          celebrationWelcome.hidden = !celebrating;
+        }
+        document.querySelectorAll("[data-clock]").forEach((n) => {
+          // Keep celebration content stable: no repeated animation or announcements.
+          if (celebrating && n.dataset.clockMode === "celebration") return;
+          n.innerHTML = fmtTime(now);
+          n.dataset.clockMode = celebrating ? "celebration" : "countdown";
+        });
+        // One brief welcome burst per page load. The existing helper respects
+        // reduced-motion preferences. This never starts music or makes API calls.
+        if (celebrating && !celebrationConfettiShown) {
+          celebrationConfettiShown = true;
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+            confetti(56);
+        }
       }
+      refreshClock();
       setInterval(refreshClock, 1000);
       function flash(msg, error = false) {
         let b = $("#notice");
